@@ -93,8 +93,8 @@ public class DevicesController : ControllerBase
             FechaRegistro = DateTime.UtcNow
         };
         _db.Devices.Add(dev);
+        return CreatedAtAction(nameof(GetById), new { id = dev.DeviceId }, new { dev.DeviceId });
         await _db.SaveChangesAsync();
-        return CreatedAtAction(nameof(Get), new { id = dev.DeviceId }, new { dev.DeviceId });
     }
 
     [HttpPatch("{id:int}/disable")]
@@ -151,5 +151,29 @@ public class DevicesController : ControllerBase
 
         await _db.SaveChangesAsync();
         return NoContent();
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<object>> GetById(int id)
+    {
+        var d = await _db.Devices
+            .AsNoTracking()
+            .Where(x => x.DeviceId == id)
+            .Select(x => new
+            {
+                x.DeviceId,
+                x.Nombre,
+                x.IpAddress,
+                x.Tipo,
+                x.Protocolo,
+                x.Puerto,
+                x.Activo,
+                x.FechaRegistro,
+                HasCred = x.UsernameDev != null
+            })
+            .FirstOrDefaultAsync();
+
+        if (d is null) return NotFound();
+        return Ok(d);
     }
 }

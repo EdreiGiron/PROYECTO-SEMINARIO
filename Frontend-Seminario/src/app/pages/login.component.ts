@@ -32,7 +32,7 @@ import { Router } from '@angular/router';
   `
 })
 export class LoginComponent {
-  username='admin'; password='Admin123!';
+  username=''; password='';
   constructor(private auth: AuthService, private router: Router){}
   submit(){
     this.auth.login(this.username, this.password).subscribe({
