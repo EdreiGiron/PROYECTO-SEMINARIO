@@ -72,11 +72,11 @@ public class DevicesController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult> Post([FromBody] DeviceDto dto)
+    public async Task<ActionResult> Post([FromBody] DeviceDto dto, CancellationToken ct)
     {
         if (!ModelState.IsValid) return ValidationProblem(ModelState);
 
-        if (await _db.Devices.AnyAsync(d => d.IpAddress == dto.IpAddress && d.Activo))
+        if (await _db.Devices.AnyAsync(d => d.IpAddress == dto.IpAddress && d.Activo, ct))
             return Conflict("Ya existe un dispositivo activo con esa IP");
 
         var dev = new Device
@@ -92,10 +92,17 @@ public class DevicesController : ControllerBase
             Activo = true,
             FechaRegistro = DateTime.UtcNow
         };
+
         _db.Devices.Add(dev);
+        var rows = await _db.SaveChangesAsync(ct); 
+
+        if (rows <= 0 || dev.DeviceId <= 0)
+            return Problem(statusCode: 500,
+                title: "No se pudo crear el dispositivo",
+                detail: "SaveChanges no afectó filas o no se obtuvo el ID generado.");
         return CreatedAtAction(nameof(GetById), new { id = dev.DeviceId }, new { dev.DeviceId });
-        await _db.SaveChangesAsync();
     }
+
 
     [HttpPatch("{id:int}/disable")]
     public async Task<ActionResult> Disable(int id)
