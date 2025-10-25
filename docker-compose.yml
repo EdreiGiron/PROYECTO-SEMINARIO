@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: reddiff_db
+    environment:
+      POSTGRES_USER: reddiff
+      POSTGRES_PASSWORD: reddiff
+      POSTGRES_DB: reddiffdb
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U reddiff -d reddiffdb" ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ./Backend-Seminario
+      dockerfile: Dockerfile
+    container_name: reddiff_api
+    environment:
+      ASPNETCORE_URLS: http://0.0.0.0:5050
+      BASELINE__PATH: "/app/baseline/baseline_cisco.yaml"
+      POSTGRES_CONNECTION: "Host=db;Port=5432;Database=reddiffdb;Username=reddiff;Password=reddiff"
+      ConnectionStrings__Default: Host=db;Port=5432;Database=reddiffdb;Username=reddiff;Password=reddiff
+
+      JWT__KEY: "Qphuce/lt1amVs0mokvXwyq+34DaWwpZCtJaj8wtj2hoGcWUCoer9Xd9LKNBwLnX"
+      CRYPTO__KEY: "H/HmUJMG2wan4XoP21Z84brAvpw+KSx7DUSJuohi5gs="
+      CRYPTO__IV: "inIB7BU1QBU/LztddTV5dw=="
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "5050:5050"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./Frontend-Seminario
+      dockerfile: Dockerfile
+    container_name: reddiff_frontend
+    depends_on:
+      - api
+    ports:
+      - "4200:80"
+    restart: unless-stopped
+
+volumes:
+  dbdata:

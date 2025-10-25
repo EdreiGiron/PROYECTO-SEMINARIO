@@ -1,0 +1,81 @@
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #fff;
+    color: #111;
+    font-family: Roboto, Arial, sans-serif;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 16px;
+}
+
+.toolbar-spacer {
+    flex: 1 1 auto;
+}
+
+.rd-card {
+    margin-top: 16px;
+}
+
+.rd-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    .rd-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.diff-line {
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.diff-equal {
+    background: transparent;
+}
+
+.diff-add {
+    background: #e6f4ea;
+}
+
+.diff-remove {
+    background: #fde7e9;
+}
+
+
+
+
+:host ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    white-space: normal;
+}
+
+.rd-hint {
+    display: block;
+    line-height: 1.25;
+    font-size: 12.5px;
+    color: rgba(0, 0, 0, 0.87);
+    /* claro */
+}
+
+@media (prefers-color-scheme: dark) {
+    .rd-hint {
+        color: #e0e0e0;
+    }
+}
