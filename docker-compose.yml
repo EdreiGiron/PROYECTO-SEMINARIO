@@ -30,6 +30,8 @@ services:
       JWT__KEY: "Qphuce/lt1amVs0mokvXwyq+34DaWwpZCtJaj8wtj2hoGcWUCoer9Xd9LKNBwLnX"
       CRYPTO__KEY: "H/HmUJMG2wan4XoP21Z84brAvpw+KSx7DUSJuohi5gs="
       CRYPTO__IV: "inIB7BU1QBU/LztddTV5dw=="
+      GOOGLE__CLIENTID: "1093931371189-qil049li1v4ms4iaj1tnotld1aus8pc1.apps.googleusercontent.com"
+      CORS__ORIGINS: "http://localhost:4200;https://proyectoede.lat"
     depends_on:
       db:
         condition: service_healthy
@@ -42,10 +44,12 @@ services:
       context: ./Frontend-Seminario
       dockerfile: Dockerfile
     container_name: reddiff_frontend
+    environment:
+    - GOOGLE_CLIENT_ID=1093931371189-qil049li1v4ms4iaj1tnotld1aus8pc1.apps.googleusercontent.com
     depends_on:
       - api
     ports:
-      - "4200:80"
+      - "80:80"
     restart: unless-stopped
 
 volumes:

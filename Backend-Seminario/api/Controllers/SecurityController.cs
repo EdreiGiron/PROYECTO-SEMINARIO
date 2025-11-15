@@ -7,7 +7,7 @@ namespace RedDiff.Api.Controllers;
 
 [ApiController]
 [Route("api/configs/{configId:int}/baseline-check")]
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class SecurityController : ControllerBase
 {
     private readonly AppDbContext _db;

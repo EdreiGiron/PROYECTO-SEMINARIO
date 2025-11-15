@@ -17,13 +17,11 @@ namespace RedDiff.Api.Services
 
         public AesCryptoService(IConfiguration cfg)
         {
-            // Preferir variables de entorno: CRYPTO__KEY (32B b64) y CRYPTO__IV (16B b64)
             var k  = Environment.GetEnvironmentVariable("CRYPTO__KEY") ?? cfg["Crypto:Key"] ?? "";
             var iv = Environment.GetEnvironmentVariable("CRYPTO__IV")  ?? cfg["Crypto:IV"]  ?? "";
 
             if (string.IsNullOrWhiteSpace(k) || string.IsNullOrWhiteSpace(iv))
             {
-                // Solo dev: claves efímeras. En prod SIEMPRE fija KEY/IV por env.
                 using var aesTmp = Aes.Create();
                 _key = aesTmp.Key;
                 _iv  = aesTmp.IV;

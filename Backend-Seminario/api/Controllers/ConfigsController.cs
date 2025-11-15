@@ -12,7 +12,7 @@ namespace RedDiff.Api.Controllers;
 
 [ApiController]
 [Route("api/devices/{deviceId:int}/[controller]")]
-[Authorize]
+[Authorize(Roles = "Admin")]
 public class ConfigsController : ControllerBase
 {
     private readonly AppDbContext _db;

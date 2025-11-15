@@ -34,7 +34,6 @@ namespace RedDiff.Api.Services
             if (string.IsNullOrWhiteSpace(user) || string.IsNullOrWhiteSpace(pass))
                 throw new InvalidOperationException("Usuario/contraseña SSH requeridos.");
 
-            // Renci soporta cifrados/algoritmos legacy que IOS viejos exponen (CBC, dh-group14-sh1, etc.)
             using var client = new SshClient(host, port <= 0 ? 22 : port, user!, pass!);
             client.ConnectionInfo.Timeout = THandshake;
             client.KeepAliveInterval = TimeSpan.FromSeconds(30);

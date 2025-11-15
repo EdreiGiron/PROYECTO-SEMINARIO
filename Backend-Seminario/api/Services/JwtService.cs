@@ -4,30 +4,38 @@ using System.Text;
 using Microsoft.IdentityModel.Tokens;
 
 namespace RedDiff.Api.Services;
+
 public interface IJwtService
 {
-    string CreateToken(string username);
+    string CreateToken(string username, string role, string? nombre = null);
 }
+
+
 public class JwtService : IJwtService
 {
     private readonly IConfiguration _cfg;
-    public JwtService(IConfiguration cfg) { _cfg = cfg; }
+    public JwtService(IConfiguration cfg) => _cfg = cfg;
 
-    public string CreateToken(string username)
+    public string CreateToken(string username, string role, string? nombre = null)
     {
-        var issuer = _cfg["Jwt:Issuer"] ?? "RedDiff";
-        var audience = _cfg["Jwt:Audience"] ?? "RedDiff";
-        var key = Environment.GetEnvironmentVariable("JWT__KEY") ?? _cfg["Jwt:Key"] ?? "change_me";
-        var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key));
+        var key = new SymmetricSecurityKey(
+            Encoding.UTF8.GetBytes(_cfg["Jwt:Key"] ?? "change_me"));
+        var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        var claims = new[] { new Claim(JwtRegisteredClaimNames.Sub, username) };
-        var creds = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
-        var token = new JwtSecurityToken(
-            issuer: issuer,
-            audience: audience,
+        var claims = new List<Claim>
+        {
+            new(ClaimTypes.NameIdentifier, username),
+            new(ClaimTypes.Name, nombre ?? username),
+            new(ClaimTypes.Role, role)
+        };
+
+        var jwt = new JwtSecurityToken(
+            issuer: _cfg["Jwt:Issuer"],
+            audience: _cfg["Jwt:Audience"],
             claims: claims,
             expires: DateTime.UtcNow.AddHours(8),
             signingCredentials: creds);
-        return new JwtSecurityTokenHandler().WriteToken(token);
+
+        return new JwtSecurityTokenHandler().WriteToken(jwt);
     }
 }

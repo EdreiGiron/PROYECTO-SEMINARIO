@@ -1,0 +1,16 @@
+- id: rule1
+  description: "Habilitar service password-encryption"
+  check: "service password-encryption"
+
+- id: rule2
+  description: "Usar enable secret (no enable password)"
+  check: "enable secret"
+
+- id: rule3
+  description: "Configurar banner de login"
+  check: "banner login"
+
+- id: rule4
+  description: "VTY sin telnet (solo SSH)"
+  check: '^\s*transport input ssh\s*$'
+  regex: true

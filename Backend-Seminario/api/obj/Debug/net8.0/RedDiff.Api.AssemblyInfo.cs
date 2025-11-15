@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("RedDiff.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+501323dd0040a12bb5a9e78d09504b21012e6ee1")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6002c51de4f014a52d870965dc86d9e88cfd8132")]
 [assembly: System.Reflection.AssemblyProductAttribute("RedDiff.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("RedDiff.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
